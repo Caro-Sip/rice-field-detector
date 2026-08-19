@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rice-detector"
+version = "0.1.0"
+description = "Rule-based rice-field planting-stage detection from drone RGB imagery."
+requires-python = ">=3.10"
+dependencies = [
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+rice-detector = "rice_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

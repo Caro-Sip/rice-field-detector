@@ -1,0 +1,17 @@
+# Tunable detection thresholds.
+# Edit these during field calibration (Phase 2/3 of the project plan) --
+# no code changes needed.
+
+# ExG/ExGR threshold above which a pixel counts as vegetation.
+# Raise this if bare wet soil is being misclassified as green.
+veg_threshold: 0.06
+
+# Fraction of green pixels a tile needs to be classified "planted/sprouted".
+# Calibrate against real imagery: run with tile_rows=1, tile_cols=1 on
+# known bare/flooded/sprouted examples and set this roughly halfway
+# between the highest "not yet" and lowest "clearly sprouted" values.
+sprout_threshold: 0.08
+
+# Grid size to split each drone image into for per-section classification.
+tile_rows: 4
+tile_cols: 4
