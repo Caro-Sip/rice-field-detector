@@ -53,6 +53,14 @@ def analyze_field_image(image_path: str, config: DetectorConfig
         color = _COLOR_MAP[stage]
         cv2.rectangle(overlay, (x, y), (x + w, y + h), color, 2)
         label = f"{stage.value} ({green_cov*100:.0f}%g)"
+        # Get text size for the background rectangle
+        (text_w, text_h), baseline = cv2.getTextSize(
+            label, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1
+        )
+        # Draw a dark, contrasting background rectangle
+        cv2.rectangle(overlay, (x + 5, y + 20 - text_h - 2), 
+                      (x + 5 + text_w, y + 20 + baseline - 2), (0, 0, 0), cv2.FILLED)
+        # Draw main text
         cv2.putText(overlay, label, (x + 5, y + 20),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.45, color, 1, cv2.LINE_AA)
 
